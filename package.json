@@ -1,0 +1,31 @@
+{
+  "name": "food-fusion",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev:cashier",
+    "dev:cashier": "turbo run dev --filter=cashier",
+    "build": "turbo run build --concurrency=2",
+    "typecheck": "turbo run typecheck --concurrency=2",
+    "dev:super-admin": "turbo run dev --filter=super-admin",
+    "dev:admin": "turbo run dev --filter=admin",
+    "dev:manager": "turbo run dev --filter=manager",
+    "dev:chef": "turbo run dev --filter=chef",
+    "dev:waiter": "turbo run dev --filter=waiter",
+    "dev:inventory": "turbo run dev --filter=inventory",
+    "dev:customer": "turbo run dev --filter=customer",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "turbo": "^2.5.0",
+    "vitest": "^5.1.2"
+  }
+}

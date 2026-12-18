@@ -1,0 +1,1 @@
+{"name":"@ff/ui","version":"0.1.0","private":true,"exports":{".":"./src/index.tsx","./style.css":"./src/style.css"},"dependencies":{"@fontsource/poppins":"^5.3.1","lucide-react":"^1.94.0"}}
