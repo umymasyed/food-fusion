@@ -1,23 +1,36 @@
 {
-  "name": "waiter",
+  "name": "@ff/waiter",
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 3005",
+    "dev": "next dev -H 127.0.0.1 -p 3006",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 3005",
-    "typecheck": "tsc --noEmit"
+    "start": "next start -H 127.0.0.1 -p 3006",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
   },
   "dependencies": {
     "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@ff/ui": "*"
+    "@ff/ui": "*",
+    "@ff/config": "*",
+    "@ff/auth-client": "*",
+    "@ff/api-client": "*",
+    "@ff/features": "*",
+    "@ff/realtime": "*",
+    "@ff/offline": "*",
+    "@ff/types": "*",
+    "@ff/utils": "*",
+    "@tanstack/react-query": "5.108.9"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
     "@types/node": "^22",
     "@types/react": "^19",
-    "@types/react-dom": "^19"
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "@tailwindcss/postcss": "^4",
+    "postcss": "^8"
   }
 }

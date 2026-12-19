@@ -1,0 +1,8 @@
+{
+  "name": "Food Fusion Cashier",
+  "short_name": "Cashier",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#d79555",
+  "background_color": "#ffffff"
+}

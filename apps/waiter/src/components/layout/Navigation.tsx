@@ -6,4 +6,6 @@ export const routes = [
   "service-requests",
   "pending-bills",
   "attendance",
+  "service-history",
+  "bill-requests",
 ];

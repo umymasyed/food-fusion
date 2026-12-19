@@ -1,0 +1,7 @@
+@import "tailwindcss" source("../");
+@source "../../../../packages/ui/src";
+@source "../../../../packages/features/src";
+@theme inline {
+  --color-brand: var(--gold);
+  --color-brand-soft: var(--peach);
+}

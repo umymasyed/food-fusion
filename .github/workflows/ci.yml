@@ -5,6 +5,22 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: food_fusion
+          POSTGRES_USER: fusion
+          POSTGRES_PASSWORD: ci-test-only
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U fusion -d food_fusion" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://fusion:ci-test-only@127.0.0.1:5432/food_fusion
+      REDIS_URL: redis://127.0.0.1:6379
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -13,5 +29,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - run: npm run db:migrate
+      - run: npm run db:migrate
+      - run: npm run api:smoke
+      - run: npm run jobs:smoke
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

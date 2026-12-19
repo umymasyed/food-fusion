@@ -1,1 +1,37 @@
-{"tasks":{"dev":{"cache":false,"persistent":true},"build":{"outputs":[".next/**","!.next/cache/**"]},"typecheck":{"cache":false}}}
+{
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "packages/tsconfig/*.json",
+    "scripts/build-sw.mjs"
+  ],
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "FF_DEMO",
+        "FF_SESSION_SECRET",
+        "DATABASE_URL",
+        "API_PORT"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "public/sw.js",
+        "dist/**"
+      ],
+      "env": [
+        "NEXT_PUBLIC_*"
+      ]
+    },
+    "typecheck": {
+      "cache": false
+    },
+    "lint": {}
+  }
+}

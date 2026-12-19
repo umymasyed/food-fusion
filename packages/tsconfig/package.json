@@ -1,0 +1,9 @@
+{
+  "name": "@ff/tsconfig",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {},
+  "exports": {
+    "./base.json": "./base.json"
+  }
+}

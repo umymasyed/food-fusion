@@ -1,0 +1,11 @@
+{
+  "name": "@ff/test-utils",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "msw": "3.0.12"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

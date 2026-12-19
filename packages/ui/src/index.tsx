@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatusBadge } from "./components/StatusBadge";
 export default function Preview({
   title,
   links,
@@ -8,10 +9,10 @@ export default function Preview({
 }) {
   return (
     <>
-      <small>Screen preview</small>
+      <StatusBadge tone="warning">Not connected</StatusBadge>
       <h1>{title}</h1>
-      <section>
-        <h2>Explore this workspace</h2>
+      <section className="mt-4 rounded-2xl bg-white/95 p-6 shadow-sm">
+        <h2>Available routes</h2>
         <p>
           This route is ready for development. Data and actions are not
           connected yet.
@@ -32,3 +33,7 @@ export * from "./components/BookingCard";
 export * from "./components/ConfirmDialog";
 export * from "./components/RoleIcon";
 
+export * from "./components/Login";
+
+export * from "./components/StatusBadge";
+export * from "./lib/cn";

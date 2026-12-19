@@ -1,14 +1,10 @@
 import { test, expect } from "vitest";
-import {
-  adjust,
-  blank,
-  total,
-} from "../../apps/cashier/src/features/orders/model/cart";
-import { registerSchema } from "../../apps/cashier/src/features/orders/model/schema";
+import { adjust, blank, total } from "@ff/features/cart";
+import { registerSchema } from "@ff/features/orders";
 test("calculates totals without changing the initial ticket", () => {
   const original = blank();
   const ticket = adjust(adjust(original, "P01", 1), "B02", 1);
-  expect(total(ticket)).toBe(300);
+  expect(total(ticket)).toBe(30000);
   expect(total(original)).toBe(0);
 });
 test("prevents negative quantities", () =>

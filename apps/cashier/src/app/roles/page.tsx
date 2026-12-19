@@ -1,1 +1,1 @@
-export { default } from "@/features/roles/RolesScreen";
+export { default } from "@/modules/roles/RolesScreen";

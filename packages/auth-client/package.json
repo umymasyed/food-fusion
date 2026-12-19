@@ -1,0 +1,14 @@
+{
+  "name": "@ff/auth-client",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@ff/config": "*",
+    "@ff/api-client": "*",
+    "jose": "6.3.1"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  }
+}

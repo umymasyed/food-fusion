@@ -10,4 +10,7 @@ export const routes = [
   "stock-transfer",
   "alerts",
   "attendance",
+  "audit",
+  "stock-in",
+  "stock-adjustments",
 ];

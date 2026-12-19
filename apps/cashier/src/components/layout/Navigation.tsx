@@ -9,4 +9,6 @@ export const routes = [
   "payments",
   "invoices",
   "attendance",
+  "reservations",
+  "qr-alerts",
 ];

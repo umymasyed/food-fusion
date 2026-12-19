@@ -1,0 +1,38 @@
+{
+  "name": "@ff/features",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@ff/types": "*",
+    "@ff/utils": "*",
+    "zustand": "5.1.0",
+    "zod": "4.6.7",
+    "class-variance-authority": "0.7.1"
+  },
+  "exports": {
+    "./billing": "./src/billing/index.ts",
+    "./orders": "./src/orders/index.ts",
+    "./kot": "./src/kot/index.ts",
+    "./kds": "./src/kds/index.ts",
+    "./tables": "./src/tables/index.ts",
+    "./table-qr": "./src/table-qr/index.ts",
+    "./reservations": "./src/reservations/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./cart": "./src/cart/index.ts",
+    "./voice-order": "./src/voice-order/index.ts",
+    "./service-requests": "./src/service-requests/index.ts",
+    "./customers": "./src/customers/index.ts",
+    "./loyalty": "./src/loyalty/index.ts",
+    "./feedback": "./src/feedback/index.ts",
+    "./staff": "./src/staff/index.ts",
+    "./attendance": "./src/attendance/index.ts",
+    "./inventory": "./src/inventory/index.ts",
+    "./reports": "./src/reports/index.ts",
+    "./profit-loss": "./src/profit-loss/index.ts",
+    "./subscriptions": "./src/subscriptions/index.ts",
+    "./branches": "./src/branches/index.ts",
+    "./branding": "./src/branding/index.ts",
+    "./notifications": "./src/notifications/index.ts",
+    "./permissions": "./src/permissions/index.ts"
+  }
+}

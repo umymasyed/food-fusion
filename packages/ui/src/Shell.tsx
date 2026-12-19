@@ -46,7 +46,8 @@ export function AppShell({
   const path = usePathname();
   const [mini, toggle] = useState(false);
   const [open, show] = useState(false);
-  if (path === "/roles") return <main className="roles">{children}</main>;
+  if (["/roles", "/login", "/forbidden"].includes(path))
+    return <main className="roles">{children}</main>;
   return (
     <div className={mini ? "shell mini" : "shell"}>
       <aside>

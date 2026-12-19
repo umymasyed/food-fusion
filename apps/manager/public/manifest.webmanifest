@@ -1,0 +1,8 @@
+{
+  "name": "Food Fusion Manager",
+  "short_name": "Manager",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#d79555",
+  "background_color": "#ffffff"
+}

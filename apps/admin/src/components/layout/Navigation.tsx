@@ -9,4 +9,10 @@ export const routes = [
   "reports",
   "branding",
   "settings",
+  "subscription",
+  "sales-payments",
+  "inventory-value",
+  "customer-history",
+  "emergency-floor",
+  "purchases",
 ];

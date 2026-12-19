@@ -7,3 +7,12 @@ next-env.d.ts
 
 test-results/
 playwright-report/
+
+!.env.example
+.husky/_/
+coverage/
+
+
+apps/*/public/sw.js
+
+dist/

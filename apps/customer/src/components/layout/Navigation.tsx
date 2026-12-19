@@ -7,4 +7,7 @@ export const routes = [
   "service",
   "payment",
   "feedback",
+  "voice-order",
+  "bill",
+  "qr-session",
 ];

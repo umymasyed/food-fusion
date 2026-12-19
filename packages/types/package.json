@@ -1,0 +1,9 @@
+{
+  "name": "@ff/types",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {},
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

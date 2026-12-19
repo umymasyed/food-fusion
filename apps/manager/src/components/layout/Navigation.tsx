@@ -10,4 +10,8 @@ export const routes = [
   "approvals",
   "inventory",
   "reports",
+  "kds",
+  "wastage",
+  "menu-availability",
+  "role-permissions",
 ];

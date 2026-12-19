@@ -1,0 +1,16 @@
+{
+  "name": "@ff/jobs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "bullmq": "6.7.16",
+    "ioredis": "6.2.0",
+    "@socket.io/redis-adapter": "8.3.0",
+    "socket.io": "4.8.4"
+  },
+  "scripts": {
+    "worker": "node src/worker.mjs",
+    "smoke": "node src/smoke.mjs"
+  }
+}

@@ -1,34 +1,79 @@
-# Food Fusion
+# Food Fusion — Advanced workspace
 
-Use Node 24 and npm 11. Run `npm ci` in the root, then `npm run dev:cashier`. Open http://127.0.0.1:3003/roles. Run each app in a separate terminal.
+Eight independently runnable Next.js App Router / TypeScript applications in an npm + Turborepo monorepo. The Cashier/POS is the first implemented demo. Other role screens are explicit, signed-in navigation scaffolds. This is a development baseline, **not a production POS or complete SaaS**.
 
-|Command|Port|Routes|
+## Start on Windows (Git Bash)
+
+Extract this ZIP, open the inner `food-fusion` folder (the one containing this README, root package.json and package-lock.json), then run:
+
+```bash
+npm ci
+npm run dev:cashier
+```
+
+Use Node.js 24 LTS and npm 11. Open **http://127.0.0.1:3004**. Select Cashier and enter the demo code **1234**. No Docker or database is required for this UI demo. If using PowerShell and scripts are blocked, use `npm.cmd ci` and `npm.cmd run dev:cashier` instead.
+
+| Role | Command | Port |
 |---|---|---|
-|npm run dev:super-admin|3000|dashboard restaurants subscriptions plans payments modules branch-requests analytics settings|
-|npm run dev:admin|3001|dashboard branches managers menu categories expenses profit-loss reports branding settings|
-|npm run dev:manager|3002|dashboard staff attendance shifts floors tables reservations orders approvals inventory reports|
-|npm run dev:cashier|3003|roles schedule pos tables orders customers billing payments invoices attendance|
-|npm run dev:chef|3004|dashboard orders preparing ready delayed stations history attendance|
-|npm run dev:waiter|3005|dashboard assigned-tables orders ready-orders service-requests pending-bills attendance|
-|npm run dev:inventory|3006|dashboard raw-materials stock recipes suppliers purchase-orders grn wastage stock-transfer alerts attendance|
-|npm run dev:customer|3007|menu cart checkout orders tracking service payment feedback|
+| Super Admin | npm run dev:super-admin | 3001 |
+| Admin | npm run dev:admin | 3002 |
+| Manager / Captain | npm run dev:manager | 3003 |
+| Cashier / POS | npm run dev:cashier | 3004 |
+| Kitchen / Chef | npm run dev:kitchen (or dev:chef) | 3005 |
+| Waiter / Staff | npm run dev:waiter | 3006 |
+| Inventory | npm run dev:inventory | 3007 |
+| Customer QR | npm run dev:customer | 3008 |
 
-## Cashier walkthrough
-Select a table, add dishes, send a demo KOT, review billing and record a simulated settlement. Invoices can be printed. Browser storage is local to this origin. Use sample data only. Clear site data to reset. No real payments, tax invoices, authentication or cross-device sync.
+Each command starts just its app; shared library imports are not additional running servers. The four role chooser options link to local apps; start the corresponding app first. Other role apps are accessed directly at their port. The customer is a public route scaffold (no secure QR session yet).
 
-## Development
-Apps use App Router. Edit apps/cashier/src/features/pos/PosScreen.tsx for the POS and apps/cashier/src/features/orders/model/menu.ts for prices. Shared styles live in packages/ui. The other seven apps are route scaffolds with navigation only. Backend directories are reserved. Run npm run typecheck and npm run build to check all workspaces. Run npm run build -w cashier for one app.
+## Cashier demo
 
+- Role chooser and demo sign-in, collapsible navigation, 18 sample tables across three floors.
+- Menu API, cart and table-specific draft, sample customer details, demo KOT, bill review, simulated payment and receipt printing. Totals use integer paise. Records stay in this browser only.
+- Schedule create/edit/cancel and order previews, local attendance and customer/invoice screens.
+- Sample data only. Clear site data to reset. No real payment, GST compliance, printer integration, kitchen dispatch or persistent server order data.
 
-## Shared theme
-Start with npm run dev:cashier and visit http://127.0.0.1:3003/roles. Cashier opens /pos. Start waiter, manager or chef separately to use Staff, Captain or Chef links. Role links are shortcuts only, without authentication.
-- packages/ui/src/assets/food-pattern.png is the shared transparent PNG. Only the page background uses this image. Icons are Lucide components.
-- packages/ui/src/style.css includes Poppins and the theme tokens. All apps import it in their root layout.
-- packages/ui/src/Shell.tsx exports Brand and AppShell. Edit each app's Navigation.tsx for its routes.
-- packages/ui/src/components contains Toolbar, BookingCard, TableCard and ConfirmDialog.
-- Cashier /tables selects one of 18 demo tables across three floors. /schedule stores bookings locally. Cancelled records remain in Completed. Scheduling is independent of the POS cart.
+## Infrastructure / NestJS API
 
-## Checks
-Run `npm run check` for TypeScript, unit tests and all eight builds. Then run `npx playwright install chromium` once and `npm run test:e2e` with port 3003 free. The tests start the built cashier server. GitHub Actions runs these checks on pushes and pull requests. No deployment is configured.
+Install Docker Desktop and start it. In Git Bash:
 
-Read [architecture](docs/architecture.md) before adding features. Keep demo records separate from real customer data.
+```bash
+cp .env.example .env
+```
+
+Edit `.env`: choose POSTGRES_PASSWORD and set the matching DATABASE_URL (URL-encode special characters). Then:
+
+```bash
+npm run infra:up
+set -a
+source .env
+set +a
+npm run db:migrate
+npm run dev:api
+```
+
+The NestJS starter listens at http://127.0.0.1:4000/v1/health/live; /v1/health/ready checks PostgreSQL connectivity. Migrations create initial tenants and branches tables (not a full business schema). Docker Compose provides persistent Redis 7 and PostgreSQL 16 volumes on loopback. Use `npm run worker` in a second terminal for the BullMQ demo worker. `npm run jobs:smoke` exercises a real delayed job using Redis. Jobs do not yet come from the Cashier UI. No notifications are actually delivered. Stop infrastructure with `npm run infra:down` (volumes retained).
+
+## Quality gates
+
+```bash
+npm run check
+npx playwright install chromium
+npm run test:e2e
+npm run api:smoke
+```
+
+The check runs dependency boundaries, ESLint, TypeScript, Vitest and production builds. Playwright starts the compiled Cashier and uses a test-only demo session key. Keep port 3004 free. For an independent production build use `npm run build:cashier`, or `npm run build:kitchen` etc. Production staff access fails closed by default; only for a local production demo set FF_DEMO=true and a private FF_SESSION_SECRET of at least 32 characters. Real identity and tenant authorization are future backend work.
+
+CI builds/tests on pushes and pull requests, including PostgreSQL migrations and Redis smoke checks. No automatic production deployment or live credentials are configured.
+
+## Source map
+
+- `apps/`: routes and role-specific modules, providers, hooks, services, stores.
+- `packages/`: 12 shared packages, including UI, features, API/auth clients, realtime, offline, config, types, utils and tooling.
+- `services/api/`: NestJS health endpoints / PostgreSQL starter. `services/jobs/`: Redis / BullMQ worker and Socket.IO Redis adapter helper. Other service directories reserve backend domain boundaries.
+- `tests/`, `scripts/`, `.github/`, `.husky/`, `docs/`, `compose.yaml`: quality, infrastructure and team documentation.
+
+The only image asset is `packages/ui/src/assets/food-pattern.png` used as the shared background. No screenshot, table image, brand sprite or profile image is used. Icons are Lucide; the brand is text. Tailwind v4 is configured across every app; existing shared CSS is retained for cashier visual compatibility, with updated components using Tailwind utility classes.
+
+Read [Architecture](docs/architecture.md), [PDF requirements coverage](docs/requirements-coverage.md), and [runbook](docs/runbooks/local-development.md) for the precise working vs planned status.

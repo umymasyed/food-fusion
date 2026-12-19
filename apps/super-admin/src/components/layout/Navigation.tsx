@@ -8,4 +8,10 @@ export const routes = [
   "branch-requests",
   "analytics",
   "settings",
+  "onboarding",
+  "audit-logs",
+  "clients",
+  "revenue",
+  "reports",
+  "support",
 ];

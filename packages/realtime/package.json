@@ -1,0 +1,11 @@
+{
+  "name": "@ff/realtime",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "socket.io-client": "4.8.4"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

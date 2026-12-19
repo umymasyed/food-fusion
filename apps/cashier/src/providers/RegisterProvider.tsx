@@ -6,12 +6,9 @@ import {
   useContext,
   type ReactNode,
 } from "react";
-import type { Data, Ticket } from "@/features/orders/model/schema";
-import { blank, total, adjust } from "@/features/orders/model/cart";
-import {
-  readRegister,
-  writeRegister,
-} from "@/features/orders/services/storage";
+import type { Data, Ticket } from "@ff/features/orders";
+import { blank, total, adjust } from "@ff/features/cart";
+import { readRegister, writeRegister } from "@/modules/orders/services/storage";
 function useRegisterState() {
   const [data, set] = useState<Data>({
     table: 1,

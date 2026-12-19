@@ -11,5 +11,5 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"],
-  "extends": "../../packages/typescript-config/base.json"
+  "extends": "../../packages/tsconfig/base.json"
 }

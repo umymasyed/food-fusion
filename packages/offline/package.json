@@ -1,0 +1,12 @@
+{
+  "name": "@ff/offline",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "dexie": "4.4.7",
+    "serwist": "^9.6.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

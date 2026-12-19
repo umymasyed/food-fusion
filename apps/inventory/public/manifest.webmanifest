@@ -1,0 +1,8 @@
+{
+  "name": "Food Fusion Inventory",
+  "short_name": "Inventory",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#d79555",
+  "background_color": "#ffffff"
+}
